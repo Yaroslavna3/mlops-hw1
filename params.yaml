@@ -1,0 +1,8 @@
+train:
+  epochs: 150
+  learning_rate: 0.01
+  hidden_size: 8
+  batch_size: 4
+  seed: 42
+profile:
+  epochs: 30

@@ -9,9 +9,9 @@ from ml_pipeline.data import create_dataloader
 from ml_pipeline.model import RegressionModel, create_model
 
 
-def load_model(model_path: str | Path) -> RegressionModel:
+def load_model(model_path: str | Path, hidden_size: int = 8) -> RegressionModel:
     """Load a trained regression model."""
-    model = create_model()
+    model = create_model(hidden_size=hidden_size)
     state_dict = torch.load(model_path, map_location="cpu", weights_only=True)
     model.load_state_dict(state_dict)
     model.eval()
@@ -47,8 +47,12 @@ def save_metrics(mse: float, output_path: str | Path) -> None:
 
 
 def main() -> None:
+    from ml_pipeline.fit import load_params
+
     dataloader = create_dataloader("data/raw.csv", batch_size=4)
-    model = load_model("artifacts/model.pt")
+    model = load_model(
+        "artifacts/model.pt", hidden_size=load_params()["train"]["hidden_size"]
+    )
     mse = evaluate_model(model, dataloader)
     save_metrics(mse, "reports/metrics.json")
 
