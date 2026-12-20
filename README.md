@@ -61,3 +61,4 @@ uv run ty check
 [`hw2/README.md`](hw2/README.md).
 
 Учёт MLflow и результаты экспериментов описаны в [`hw5/README.md`](hw5/README.md).
+Очередь DVC, эксперименты и профилирование описаны в [`hw6/README.md`](hw6/README.md).
