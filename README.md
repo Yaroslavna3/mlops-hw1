@@ -35,10 +35,11 @@ uv run dvc status
 uv run dvc push
 ```
 
-Пайплайн состоит из двух стадий:
+Пайплайн состоит из трёх стадий:
 
 1. `train` создаёт `artifacts/model.pt`.
 2. `evaluate` создаёт `reports/metrics.json`.
+3. `profile` создаёт отчёт о времени и памяти.
 
 ## Тесты
 
