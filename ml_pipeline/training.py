@@ -12,9 +12,11 @@ def train_model(
     dataloader: DataLoader,
     epochs: int = 300,
     learning_rate: float = 0.01,
+    hidden_size: int = 8,
+    seed: int = 42,
 ) -> tuple[RegressionModel, list[float]]:
     """Train the regression model and return its loss history."""
-    model = create_model()
+    model = create_model(seed=seed, hidden_size=hidden_size)
     criterion = nn.MSELoss()
     optimizer = torch.optim.Adam(model.parameters(), lr=learning_rate)
     losses: list[float] = []

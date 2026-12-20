@@ -13,12 +13,12 @@ stages:
       size: 1438
     - path: ml_pipeline/model.py
       hash: md5
-      md5: f7ae7a652c4f703db2c60d200b5096e5
-      size: 1118
+      md5: bc735f07156b9570a27aa6924d1e4994
+      size: 1163
     - path: ml_pipeline/training.py
       hash: md5
-      md5: dd992e9df5bda2503fb4b180f92895cb
-      size: 1748
+      md5: 8a35fad1ab9df25fd1c8d38fc5da5884
+      size: 1830
     outs:
     - path: artifacts/model.pt
       hash: md5
@@ -45,8 +45,8 @@ stages:
       size: 1688
     - path: ml_pipeline/model.py
       hash: md5
-      md5: f7ae7a652c4f703db2c60d200b5096e5
-      size: 1118
+      md5: bc735f07156b9570a27aa6924d1e4994
+      size: 1163
     outs:
     - path: reports/metrics.json
       hash: md5
