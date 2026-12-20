@@ -26,7 +26,7 @@ class RegressionModel(nn.Module):
         return self.output(self.block(features))
 
 
-def create_model(seed: int = 42) -> RegressionModel:
+def create_model(seed: int = 42, hidden_size: int = 8) -> RegressionModel:
     """Create a reproducibly initialized regression model."""
     torch.manual_seed(seed)
-    return RegressionModel()
+    return RegressionModel(hidden_size=hidden_size)

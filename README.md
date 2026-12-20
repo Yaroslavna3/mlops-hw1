@@ -59,3 +59,5 @@ uv run ty check
 
 Описание Gitflow для предыдущего задания находится в
 [`hw2/README.md`](hw2/README.md).
+
+Учёт MLflow и результаты экспериментов описаны в [`hw5/README.md`](hw5/README.md).
