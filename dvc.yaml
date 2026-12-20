@@ -1,13 +1,20 @@
 stages:
   train:
-    cmd: uv run python -m ml_pipeline.training
+    cmd: uv run python -m ml_pipeline.fit
     deps:
     - data/raw.csv
     - ml_pipeline/data.py
+    - ml_pipeline/evaluation.py
+    - ml_pipeline/fit.py
     - ml_pipeline/model.py
+    - ml_pipeline/tracking.py
     - ml_pipeline/training.py
+    params:
+    - train
     outs:
     - artifacts/model.pt
+    metrics:
+    - reports/train.json
   evaluate:
     cmd: uv run python -m ml_pipeline.evaluation
     deps:
@@ -16,5 +23,24 @@ stages:
     - ml_pipeline/data.py
     - ml_pipeline/evaluation.py
     - ml_pipeline/model.py
+    - ml_pipeline/fit.py
+    params:
+    - train.hidden_size
     metrics:
     - reports/metrics.json
+  profile:
+    cmd: uv run python -m ml_pipeline.profile
+    deps:
+    - data/raw.csv
+    - ml_pipeline/data.py
+    - ml_pipeline/fit.py
+    - ml_pipeline/model.py
+    - ml_pipeline/profile.py
+    - ml_pipeline/training.py
+    params:
+    - train
+    - profile
+    outs:
+    - profile/report.txt
+    metrics:
+    - reports/profile.json

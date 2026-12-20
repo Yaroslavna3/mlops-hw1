@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import os
 import subprocess
 import tempfile
 from pathlib import Path
@@ -25,6 +26,8 @@ def run_experiment(
     hidden_size: int = 8,
     batch_size: int = 4,
     seed: int = 42,
+    model_path: Path | None = None,
+    metrics_path: Path | None = None,
 ) -> str:
     """Train with a deterministic holdout and record parameters and artifacts."""
     if epochs < 1 or learning_rate <= 0 or hidden_size < 1 or batch_size < 1:
@@ -64,6 +67,8 @@ def run_experiment(
         mlflow.set_tag(
             "data.sha256", hashlib.sha256(data_path.read_bytes()).hexdigest()
         )
+        if os.environ.get("DVC_EXP_NAME"):
+            mlflow.set_tag("dvc.experiment", os.environ["DVC_EXP_NAME"])
         git = subprocess.run(
             ["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=False
         )
@@ -88,6 +93,13 @@ def run_experiment(
             mlflow.log_metric("train_loss", loss, step=epoch)
         mse = evaluate_model(model, validation_loader)
         mlflow.log_metric("validation_mse", mse)
+        if model_path is not None:
+            save_model(model, model_path)
+        if metrics_path is not None:
+            metrics_path.parent.mkdir(parents=True, exist_ok=True)
+            metrics_path.write_text(
+                json.dumps({"validation_mse": mse}, indent=2) + "\n", encoding="utf-8"
+            )
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory)
             save_model(model, path / "model.pt")

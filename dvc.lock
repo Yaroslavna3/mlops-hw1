@@ -1,7 +1,7 @@
 schema: '2.0'
 stages:
   train:
-    cmd: uv run python -m ml_pipeline.training
+    cmd: uv run python -m ml_pipeline.fit
     deps:
     - path: data/raw.csv
       hash: md5
@@ -11,25 +11,49 @@ stages:
       hash: md5
       md5: 798857d943ec7b64a11606e4b6e3cd03
       size: 1438
+    - path: ml_pipeline/evaluation.py
+      hash: md5
+      md5: 9850efbcfdb84595bf12171a013065e6
+      size: 1847
+    - path: ml_pipeline/fit.py
+      hash: md5
+      md5: 0bba42bab40160ad4e1443ac78e72000
+      size: 2327
     - path: ml_pipeline/model.py
       hash: md5
       md5: bc735f07156b9570a27aa6924d1e4994
       size: 1163
+    - path: ml_pipeline/tracking.py
+      hash: md5
+      md5: 082353af2055187e435dbea4ac3a2cd8
+      size: 5111
     - path: ml_pipeline/training.py
       hash: md5
       md5: 8a35fad1ab9df25fd1c8d38fc5da5884
       size: 1830
+    params:
+      params.yaml:
+        train:
+          epochs: 150
+          learning_rate: 0.01
+          hidden_size: 8
+          batch_size: 4
+          seed: 42
     outs:
     - path: artifacts/model.pt
       hash: md5
-      md5: 5ffa51495474f931e2cf15350e8c2bcf
+      md5: 37d3c810af1e230f80de369d9b9486f4
       size: 2505
+    - path: reports/train.json
+      hash: md5
+      md5: ff2e1eac51288d06eb0dab2c6c128059
+      size: 48
   evaluate:
     cmd: uv run python -m ml_pipeline.evaluation
     deps:
     - path: artifacts/model.pt
       hash: md5
-      md5: 5ffa51495474f931e2cf15350e8c2bcf
+      md5: 37d3c810af1e230f80de369d9b9486f4
       size: 2505
     - path: data/raw.csv
       hash: md5
@@ -41,14 +65,67 @@ stages:
       size: 1438
     - path: ml_pipeline/evaluation.py
       hash: md5
-      md5: 9a1728db9a569f7d1cce3f7517a44dd3
-      size: 1688
+      md5: 9850efbcfdb84595bf12171a013065e6
+      size: 1847
+    - path: ml_pipeline/fit.py
+      hash: md5
+      md5: 0bba42bab40160ad4e1443ac78e72000
+      size: 2327
     - path: ml_pipeline/model.py
       hash: md5
       md5: bc735f07156b9570a27aa6924d1e4994
       size: 1163
+    params:
+      params.yaml:
+        train.hidden_size: 8
     outs:
     - path: reports/metrics.json
       hash: md5
-      md5: 7388e202c599187f72907b34939d9d86
-      size: 38
+      md5: 2b74014ca834c768d92babe602973d4a
+      size: 39
+  profile:
+    cmd: uv run python -m ml_pipeline.profile
+    deps:
+    - path: data/raw.csv
+      hash: md5
+      md5: 58d7510359e69454e2797f34a4b7cb10
+      size: 58
+    - path: ml_pipeline/data.py
+      hash: md5
+      md5: 798857d943ec7b64a11606e4b6e3cd03
+      size: 1438
+    - path: ml_pipeline/fit.py
+      hash: md5
+      md5: 0bba42bab40160ad4e1443ac78e72000
+      size: 2327
+    - path: ml_pipeline/model.py
+      hash: md5
+      md5: bc735f07156b9570a27aa6924d1e4994
+      size: 1163
+    - path: ml_pipeline/profile.py
+      hash: md5
+      md5: 1bd7cb2bcb18d77b4b4b537284a7e647
+      size: 2116
+    - path: ml_pipeline/training.py
+      hash: md5
+      md5: 8a35fad1ab9df25fd1c8d38fc5da5884
+      size: 1830
+    params:
+      params.yaml:
+        profile:
+          epochs: 30
+        train:
+          epochs: 150
+          learning_rate: 0.01
+          hidden_size: 8
+          batch_size: 4
+          seed: 42
+    outs:
+    - path: profile/report.txt
+      hash: md5
+      md5: 4e03208e564610d3fddf644407fe315d
+      size: 2040
+    - path: reports/profile.json
+      hash: md5
+      md5: 9208f1834d783ed8cf77243d4b30d652
+      size: 84
