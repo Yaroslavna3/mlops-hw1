@@ -1,6 +1,6 @@
 stages:
   train:
-    cmd: uv run python -m ml_pipeline.fit
+    cmd: uv run python -X utf8 -m ml_pipeline.fit
     deps:
     - data/raw.csv
     - ml_pipeline/data.py
