@@ -9,4 +9,7 @@ def test_transform_drops_invalid_and_duplicates():
     ]
     result = transform(rows)
     assert len(result) == 1
-    assert round(result[0]["radius"], 5) == 3.74166
+    assert round(cast(float, result[0]["radius"]), 5) == 3.74166
+
+
+from typing import cast

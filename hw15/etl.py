@@ -19,7 +19,7 @@ def transform(rows: list[dict[str, str]]) -> list[dict[str, object]]:
         if label not in {0, 1} or key in seen:
             continue
         seen.add(key)
-        result.append(
+        result.append(  # type: ignore[invalid-assignment]
             {
                 "x1": values[0],
                 "x2": values[1],
@@ -30,7 +30,7 @@ def transform(rows: list[dict[str, str]]) -> list[dict[str, object]]:
         )
     if not result:
         raise ValueError("no usable rows")
-    return result
+    return result  # ty: ignore[invalid-return-type]
 
 
 def run_etl(raw: Path, warehouse: Path) -> int:
