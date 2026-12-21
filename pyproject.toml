@@ -19,9 +19,14 @@ dependencies = [
 [dependency-groups]
 dev = [
     "dvc>=3.67.1",
+    "httpx2>=2.18.1",
     "pytest>=9.1.1",
     "ruff>=0.17.0",
     "ty>=0.0.88",
+]
+serve = [
+    "fastapi>=0.168.3",
+    "uvicorn>=0.58.0",
 ]
 
 [tool.pytest.ini_options]
