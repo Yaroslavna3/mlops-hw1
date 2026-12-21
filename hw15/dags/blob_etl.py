@@ -3,9 +3,9 @@ from pathlib import Path
 from hw15.etl import run_etl
 
 try:
-    from airflow import DAG
-    from airflow.operators.python import PythonOperator
-    from pendulum import datetime
+    from airflow import DAG  # ty: ignore[unresolved-import]
+    from airflow.operators.python import PythonOperator  # ty: ignore[unresolved-import]
+    from pendulum import datetime  # ty: ignore[unresolved-import]
 
     with DAG(
         "blob_etl",
