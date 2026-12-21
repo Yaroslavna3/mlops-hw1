@@ -1,7 +1,7 @@
 FROM python:3.12-slim
 WORKDIR /app
-COPY pyproject.toml uv.lock ./
-RUN pip install --no-cache-dir uv && uv sync --frozen --no-dev --no-install-project
+RUN pip install --no-cache-dir --extra-index-url https://download.pytorch.org/whl/cpu \
+    torch==2.15.0+cpu numpy onnx onnxscript
 COPY ml_pipeline ./ml_pipeline
 COPY data ./data
 RUN mkdir -p /model
