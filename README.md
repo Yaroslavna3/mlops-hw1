@@ -64,3 +64,4 @@ uv run ty check
 Учёт MLflow и результаты экспериментов описаны в [`hw5/README.md`](hw5/README.md).
 Очередь DVC, эксперименты и профилирование описаны в [`hw6/README.md`](hw6/README.md).
 Экспорт в ONNX и реестр моделей описаны в [`hw7/README.md`](hw7/README.md).
+Контейнеры обучения и инференса описаны в [`hw8/README.md`](hw8/README.md).
