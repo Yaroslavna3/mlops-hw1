@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: serve, namespace: mlops}
+spec:
+  replicas: 2
+  selector: {matchLabels: {app: serve}}
+  template:
+    metadata: {labels: {app: serve}}
+    spec:
+      containers:
+        - name: serve
+          image: mlops-hw1-serve:test
+          envFrom: [{configMapRef: {name: serve-config}}]
+          env: [{name: API_KEY_FILE, value: /etc/serve/secrets/api-key}]
+          volumeMounts: [{name: model, mountPath: /model, readOnly: true}, {name: api-key, mountPath: /etc/serve/secrets, readOnly: true}]
+          ports: [{containerPort: 8000}]
+          readinessProbe: {httpGet: {path: /health, port: 8000}}
+          resources: {requests: {cpu: 50m, memory: 64Mi}, limits: {cpu: 500m, memory: 256Mi}}
+      volumes:
+        - {name: model, persistentVolumeClaim: {claimName: model}}
+        - {name: api-key, secret: {secretName: serve-secret, items: [{key: api-key, path: api-key}]}}

@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "mlops-serve.fullname" . }}-config
+data:
+  MODEL_PATH: {{ .Values.modelPath | quote }}
+  MAX_BATCH: {{ .Values.maxBatch | quote }}

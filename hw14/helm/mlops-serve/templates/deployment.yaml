@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: {{ include "mlops-serve.fullname" . }} }
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector: {matchLabels: {app: {{ include "mlops-serve.name" . }}}}
+  template:
+    metadata: {labels: {app: {{ include "mlops-serve.name" . }}}}
+    spec:
+      containers:
+        - name: serve
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          envFrom: [{configMapRef: {name: {{ include "mlops-serve.fullname" . }}-config}}]
+          ports: [{containerPort: 8000}]
+          volumeMounts: [{name: model, mountPath: /model, readOnly: true}]
+          readinessProbe: {httpGet: {path: /health, port: 8000}}
+          resources: {{- toYaml .Values.resources | nindent 12 }}
+      volumes: [{name: model, persistentVolumeClaim: {claimName: {{ include "mlops-serve.fullname" . }}-model}}]
