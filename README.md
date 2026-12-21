@@ -67,3 +67,4 @@ uv run ty check
 Контейнеры обучения и инференса описаны в [`hw8/README.md`](hw8/README.md).
 Compose-продолжение HW9 описано в [`hw9/README.md`](hw9/README.md).
 Kubernetes HW10–12, Helm HW14 и ETL DAG HW15 лежат в соответствующих каталогах.
+Сводный аудит выполнения: [`COURSEWORK_STATUS.md`](COURSEWORK_STATUS.md).
