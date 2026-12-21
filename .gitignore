@@ -9,6 +9,7 @@ dist/
 .idea/
 .vscode/
 .pytest_tmp/
+.pytest_tmp*/
 mlruns/
 mlflow.db
 mlflow.db-*

@@ -147,9 +147,9 @@ stages:
     outs:
     - path: profile/report.txt
       hash: md5
-      md5: 5d7ce0d546d26f3263da4d3e0c430e70
-      size: 2043
+      md5: 40cebc34e9961bf9f709f021d37c667a
+      size: 2020
     - path: reports/profile.json
       hash: md5
-      md5: 3f200cb0d6f1e9eb28e7149e0d64a0b2
-      size: 83
+      md5: 6ef3a305d31f1dae9d5ea9f8f9877cf7
+      size: 82
