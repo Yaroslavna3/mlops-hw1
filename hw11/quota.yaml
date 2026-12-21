@@ -1,0 +1,4 @@
+apiVersion: v1
+kind: ResourceQuota
+metadata: {name: mlops-quota, namespace: mlops}
+spec: {hard: {requests.cpu: "2", requests.memory: 1Gi, limits.cpu: "2", limits.memory: 1Gi, pods: "4"}}

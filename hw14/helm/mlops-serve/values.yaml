@@ -1,0 +1,7 @@
+image: {repository: mlops-hw1-serve, tag: test, pullPolicy: IfNotPresent}
+replicaCount: 2
+service: {type: ClusterIP, port: 80}
+modelPath: /model/model.onnx
+maxBatch: "1000"
+persistence: {size: 64Mi}
+resources: {requests: {cpu: 50m, memory: 64Mi}, limits: {cpu: 500m, memory: 256Mi}}
