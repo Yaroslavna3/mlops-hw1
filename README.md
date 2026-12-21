@@ -66,4 +66,4 @@ uv run ty check
 Экспорт в ONNX и реестр моделей описаны в [`hw7/README.md`](hw7/README.md).
 Контейнеры обучения и инференса описаны в [`hw8/README.md`](hw8/README.md).
 Compose-продолжение HW9 описано в [`hw9/README.md`](hw9/README.md).
-Kubernetes HW10–11, Helm HW14 и ETL DAG HW15 лежат в соответствующих каталогах.
+Kubernetes HW10–12, Helm HW14 и ETL DAG HW15 лежат в соответствующих каталогах.
