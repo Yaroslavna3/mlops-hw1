@@ -31,6 +31,14 @@ stages:
       hash: md5
       md5: 39697be860b27f1817efa2f5a34f066f
       size: 1765
+    - path: pyproject.toml
+      hash: md5
+      md5: b82bb83fa92050cf766e782396b8fb62
+      size: 748
+    - path: uv.lock
+      hash: md5
+      md5: dff5dd337edfce6d44faa29e3174417b
+      size: 778129
     params:
       params.yaml:
         train:
@@ -75,6 +83,14 @@ stages:
       hash: md5
       md5: e245bc19a7a58628293f03bb151e2bd7
       size: 1131
+    - path: pyproject.toml
+      hash: md5
+      md5: b82bb83fa92050cf766e782396b8fb62
+      size: 748
+    - path: uv.lock
+      hash: md5
+      md5: dff5dd337edfce6d44faa29e3174417b
+      size: 778129
     params:
       params.yaml:
         train.hidden_size: 8
@@ -110,6 +126,14 @@ stages:
       hash: md5
       md5: 39697be860b27f1817efa2f5a34f066f
       size: 1765
+    - path: pyproject.toml
+      hash: md5
+      md5: b82bb83fa92050cf766e782396b8fb62
+      size: 748
+    - path: uv.lock
+      hash: md5
+      md5: dff5dd337edfce6d44faa29e3174417b
+      size: 778129
     params:
       params.yaml:
         profile:
@@ -123,9 +147,9 @@ stages:
     outs:
     - path: profile/report.txt
       hash: md5
-      md5: 8f556fb3f0a90cbcf94bb2232d8e47cf
-      size: 2014
+      md5: 4c936df41c540dcac75ef08e4e550a80
+      size: 2011
     - path: reports/profile.json
       hash: md5
-      md5: cc857e567baafd47528539ccbd89a034
-      size: 82
+      md5: 0ff02b0db929367fe41cf8e429a8c103
+      size: 83

@@ -9,6 +9,8 @@ stages:
     - ml_pipeline/model.py
     - ml_pipeline/tracking.py
     - ml_pipeline/training.py
+    - pyproject.toml
+    - uv.lock
     params:
     - train
     outs:
@@ -24,6 +26,8 @@ stages:
     - ml_pipeline/evaluation.py
     - ml_pipeline/model.py
     - ml_pipeline/fit.py
+    - pyproject.toml
+    - uv.lock
     params:
     - train.hidden_size
     metrics:
@@ -37,6 +41,8 @@ stages:
     - ml_pipeline/model.py
     - ml_pipeline/profile.py
     - ml_pipeline/training.py
+    - pyproject.toml
+    - uv.lock
     params:
     - train
     - profile
